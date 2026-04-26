@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Цветочный бутик | Фиолетовый и молочный</title>
+    <!-- Шрифты и иконки -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FCF9FC;  /* молочный с легким фиолетовым отливом */
+            color: #2E1B3C;
+            line-height: 1.4;
+        }
+
+        /* Плавный скролл */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Основные цвета палитры */
+        :root {
+            --purple-deep: #5E2B6E;     /* насыщенный фиолет */
+            --purple-soft: #9A6FB0;     /* мягкий фиолет */
+            --purple-light: #E9D9F2;    /* светлый сиреневый фон */
+            --milk: #FFF9F5;            /* молочный белый */
+            --milk-warm: #FDF5EA;
+            --text-dark: #2C1B3A;
+            --text-muted: #5A4A6E;
+            --border-light: #EDE3F2;
+            --shadow-sm: 0 8px 20px rgba(94, 43, 110, 0.08);
+            --shadow-hover: 0 12px 28px rgba(94, 43, 110, 0.12);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* шапка */
+        .header {
+            background-color: var(--milk);
+            border-bottom: 1px solid var(--border-light);
+            padding: 18px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(255, 249, 245, 0.96);
+            backdrop-filter: blur(4px);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--purple-deep);
+            letter-spacing: -0.3px;
+        }
+        .logo span {
+            font-weight: 400;
+            color: var(--purple-soft);
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-list a {
+            text-decoration: none;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .nav-list a:hover {
+            color: var(--purple-deep);
+            border-bottom: 2px solid var(--purple-soft);
+        }
+
+        .cart-icon {
+            position: relative;
+            font-size: 1.7rem;
+            color: var(--purple-deep);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .cart-icon:hover {
+            transform: scale(1.05);
+            color: #7E3F92;
+        }
+
+        /* секции общие */
+        section {
+            padding: 64px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+            color: var(--purple-deep);
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 56px;
+            height: 3px;
+            background: var(--purple-soft);
+            border-radius: 4px;
+        }
+
+        /* карточки товаров */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 32px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 28px;
+            padding: 24px 20px 20px;
+            transition: all 0.25s ease;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+            text-align: center;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--purple-light);
+        }
+        .product-icon {
+            font-size: 3rem;
+            color: var(--purple-soft);
+            margin-bottom: 16px;
+        }
+        .product-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .product-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            min-height: 45px;
+        }
+        .price {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--purple-deep);
+            letter-spacing: -0.3px;
+        }
+        .price:after {
+            content: " ₽";
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .btn-order {
+            background: var(--purple-light);
+            color: var(--purple-deep);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            margin-top: 18px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+        .btn-order:hover {
+            background: var(--purple-soft);
+            color: white;
+        }
+
+        /* баннер/о нас */
+        .about-block {
+            background: var(--milk-warm);
+            border-radius: 48px;
+            padding: 40px 36px;
+            margin-top: 20px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+        }
+        .about-block p {
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            color: var(--text-dark);
+        }
+
+        /* Корзина (прототип) */
+        .cart-preview {
+            background: white;
+            border-radius: 32px;
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px solid #F0E6F5;
+        }
+        .cart-item-name {
+            font-weight: 500;
+        }
+        .cart-price {
+            font-weight: 600;
+            color: var(--purple-deep);
+        }
+        .cart-total {
+            margin-top: 20px;
+            text-align: right;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        /* FAQ */
+        .faq-item {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 24px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border-light);
+            transition: 0.1s;
+        }
+        .faq-question {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--purple-deep);
+            margin-bottom: 8px;
+        }
+        .faq-answer {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* доставка */
+        .delivery-card {
+            background: var(--purple-light);
+            border-radius: 32px;
+            padding: 28px;
+            text-align: center;
+        }
+
+        /* форма подписки */
+        .subscribe-form {
+            background: linear-gradient(135deg, #F6EDFA 0%, #FCF7FF 100%);
+            border-radius: 48px;
+            padding: 44px 32px;
+            text-align: center;
+        }
+        .subscribe-input-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 28px;
+        }
+        .subscribe-input-group input {
+            padding: 14px 22px;
+            border-radius: 50px;
+            border: 1px solid #E2D4EC;
+            width: 300px;
+            font-size: 1rem;
+            background: white;
+        }
+        .subscribe-input-group button {
+            background: var(--purple-deep);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .subscribe-input-group button:hover {
+            background: #431c52;
+        }
+
+        /* контакты и футер */
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 40px;
+            background: var(--milk);
+            padding: 20px 0;
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-info i {
+            width: 32px;
+            color: var(--purple-deep);
+            font-size: 1.2rem;
+        }
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 32px;
+            border-top: 1px solid var(--border-light);
+        }
+        .footer-col {
+            min-width: 140px;
+        }
+        .footer-col h4 {
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--purple-deep);
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col li {
+            margin-bottom: 12px;
+        }
+        .footer-col a {
+            text-decoration: none;
+            color: var(--text-muted);
+            transition: 0.2s;
+        }
+        .footer-col a:hover {
+            color: var(--purple-deep);
+        }
+        .copyright {
+            text-align: center;
+            padding: 24px 0 32px;
+            font-size: 0.85rem;
+            color: #8A7A9A;
+        }
+
+        button {
+            background: none;
+            font-family: inherit;
+        }
+
+        @media (max-width: 780px) {
+            .header-inner {
+                flex-direction: column;
+            }
+            .nav-list {
+                gap: 20px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .section-title {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-inner">
+        <div class="logo">ЦВЕТЫ<span> & СВЕЧИ</span></div>
+        <nav>
+            <ul class="nav-list">
+                <li><a href="#catalog">Каталог</a></li>
+                <li><a href="#delivery">Доставка</a></li>
+                <li><a href="#about">О продукте</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" id="openCartBtn">
+            <i class="fas fa-shopping-bag"></i> <span id="cartCountBadge" style="font-size: 0.7rem; background: #9A6FB0; color:white; padding:2px 6px; border-radius: 20px; margin-left:5px;">0</span>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Секция "Оформление заказа" по сути - прототип цена/хиты -->
+    <section id="hero" style="padding-top: 40px;">
+        <div class="container">
+            <div class="about-block" style="background: #F3ECF8;">
+                <h2 style="font-size: 1.8rem; margin-bottom: 16px;">✨ Цветочное настроение ✨</h2>
+                <p style="font-size: 1.2rem;">Свежие букеты, ароматные свечи и уникальный декор. Окунитесь в мир фиолетовых оттенков и молочных нот.</p>
+                <div style="margin: 28px 0 12px;"><span class="price" style="font-size:2rem;">199</span> <span style="font-size:1rem;">от базового аромата</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- О НАС секция -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">О нас</h2>
+            <div class="about-block">
+                <p>Мы — команда увлечённых мастеров, которые верят в магию света и тепла, которую могут создать цветы и свечи. Наша цель - предложить вам не просто продукты, а уникальный опыт, который вы сможете реализовать на основе наших композиций.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ХИТ ПРОДАЖ -->
+    <section id="hits">
+        <div class="container">
+            <h2 class="section-title">ХИТ ПРОДАЖ</h2>
+            <div class="cards-grid" id="hitsGrid">
+                <!-- данные из прототипа + адаптация под цветочную тему -->
+                <div class="product-card" data-name="Набор свечей из стеклянной посуды" data-price="799">
+                    <div class="product-icon"><i class="fas fa-gem"></i></div>
+                    <div class="product-title">Набор свечей из стеклянной посуды</div>
+                    <div class="product-desc">Элегантное сочетание воска и цветочных лепестков</div>
+                    <div class="price">799</div>
+                    <button class="btn-order add-to-cart">В корзину</button>
+                </div>
+                <div class="product-card" data-name="Ароматическая свеча с ароматом ванилиды" data-price="199">
+                    <div class="product-icon"><i class="fas fa-leaf"></i></div>
+                    <div class="product-title">Ароматическая свеча «Ванилида»</div>
+                    <div class="product-desc">Сладкая ваниль с фиалковыми нотками</div>
+                    <div class="price">199</div>
+                    <button class="btn-order add-to-cart">В корзину</button>
+                </div>
+                <div class="product-card" data-name="Разумная ароматовая смесь" data-price="399">
+                    <div class="product-icon"><i class="fas fa-flask"></i></div>
+                    <div class="product-title">Разумная ароматовая смесь</div>
+                    <div class="product-desc">Натуральные экстракты для дома и души</div>
+                    <div class="price">399</div>
+                    <button class="btn-order add-to-cart">В корзину</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОРЗИНА (динамическая) -->
+    <section id="cart-section">
+        <div class="container">
+            <h2 class="section-title">Корзина</h2>
+            <div class="cart-preview" id="cartPreview">
+                <!-- динамическое содержимое корзины -->
+                <div id="cartItemsList">
+                    <div class="cart-item" style="justify-content:center; color:#9181A6;">Ваша корзина пуста, но полна ароматов 🌸</div>
+                </div>
+                <div id="cartTotalBlock" class="cart-total" style="display: none;"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- КАТАЛОГ -->
+    <section id="catalog">
+        <div class="container">
+            <h2 class="section-title">Каталог</h2>
+            <div class="cards-grid" id="catalogGrid">
+                <div class="product-card" data-name="Цветочное с цветочным ароматом" data-price="799">
+                    <div class="product-icon"><i class="fas fa-seedling"></i></div>
+                    <div class="product-title">Цветочное саше</div>
+                    <div class="product-desc">Симфония пионов и лаванды</div>
+                    <div class="price">799</div>
+                    <button class="btn-order add-to-cart">В корзину</button>
+                </div>
+                <div class="product-card" data-name="Набор свечей из жидкого воска" data-price="199">
+                    <div class="product-icon"><i class="fas fa-tint"></i></div>
+                    <div class="product-title">Набор свечей из жидкого воска</div>
+                    <div class="product-desc">Плавное горение, аромат фиалки</div>
+                    <div class="price">199</div>
+                    <button class="btn-order add-to-cart">В корзину</button>
+                </div>
+                <div class="product-card" data-name="Ароматическая свеча с ароматом лаванды" data-price="399">
+                    <div class="product-icon"><i class="fas fa-spa"></i></div>
+                    <div class="product-title">Ароматическая свеча «Лаванда»</div>
+                    <div class="product-desc">Успокаивающий прованский букет</div>
+                    <div class="price">399</div>
+                    <button class="btn-order add-to-cart">В корзину</button>
+                </div>
+                <div class="product-card" data-name="Ракушка с ароматом жасмина" data-price="399">
+                    <div class="product-icon"><i class="fas fa-shell"></i></div>
+                    <div class="product-title">Ракушка с ароматом жасмина</div>
+                    <div class="product-desc">Морская эстетика и нежный жасмин</div>
+                    <div class="price">399</div>
+                    <button class="btn-order add-to-cart">В корзину</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="container">
+            <h2 class="section-title">FAQ</h2>
+            <div class="faq-item">
+                <div class="faq-question">🔥 Как жечь свечи?</div>
+                <div class="faq-answer">Первый раз дайте свече гореть, пока весь верхний слой не станет жидким (около 2-3 часов). Обрезайте фитиль до 5 мм перед каждым использованием.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">🌿 Вредны ли ароматы?</div>
+                <div class="faq-answer">Используем только натуральные эфирные масла и безопасные парфюмерные композиции. При правильном использовании абсолютно безопасны для здоровья.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">🏺 Из чего изготавливаются аромасы?</div>
+                <div class="faq-answer">Мы используем экологичный соевый воск, кокосовое масло и 100% хлопковый фитиль. Ароматы создаются из смеси природных компонентов.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">🌸 Из чего делают ароматы?</div>
+                <div class="faq-answer">Только качественные отдушки премиум-класса, протестированные dermatologically. Никаких фталатов и вредных примесей.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ДОСТАВКА -->
+    <section id="delivery">
+        <div class="container">
+            <h2 class="section-title">Доставка</h2>
+            <div class="delivery-card">
+                <i class="fas fa-truck" style="font-size: 2rem; color: #5E2B6E; margin-bottom: 16px; display: inline-block;"></i>
+                <p style="font-size: 1.05rem;">После того, как Вы выбрали в магазине товар, мы свяжемся с Вами для получения дополнительной информации о том, что Вы приобрели. Доставляем по Нижнему Новгороду и всей России.</p>
+                <p style="margin-top: 12px;"><strong>Бесплатная доставка от 2500 ₽</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- УЗНАЙТЕ ПЕРВЫМИ О АКЦИЯХ -->
+    <section>
+        <div class="container">
+            <div class="subscribe-form">
+                <h3 style="font-size: 1.7rem; color: var(--purple-deep); margin-bottom: 12px;">🌷 Узнайте первыми об акциях!</h3>
+                <p style="margin-bottom: 12px;">Я хочу получать информацию о акциях, скидках и поступлениях.</p>
+                <div class="subscribe-input-group">
+                    <input type="email" placeholder="Ваш e-mail" id="subEmail">
+                    <button id="subBtn">Подписаться</button>
+                </div>
+                <p id="subMessage" style="margin-top: 16px; font-size:0.85rem; color:#7E3F92;"></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- КОНТАКТНЫЕ ДАННЫЕ    -->
+    <section id="contacts">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <p><i class="fas fa-phone-alt"></i> +7 (800) 300-78-18</p>
+                    <p><i class="fas fa-envelope"></i> homeight@gmail.com</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Нижний Новгород, Толстовский проспект, 34</p>
+                </div>
+                <div class="contact-info">
+                    <p><i class="fab fa-instagram"></i> @cvetochny_magik</p>
+                    <p><i class="fab fa-telegram"></i> t.me/flowers_light</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-links">
+            <div class="footer-col">
+                <h4>КОМПАНИЯ</h4>
+                <ul>
+                    <li><a href="#">Главная</a></li>
+                    <li><a href="#catalog">Каталог</a></li>
+                    <li><a href="#delivery">Доставка</a></li>
+                    <li><a href="#about">О продукте</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>ФОРМУЛА ИНФОРМАЦИИ</h4>
+                <ul>
+                    <li><a href="#">Генерация</a></li>
+                    <li><a href="#">Избранное</a></li>
+                    <li><a href="#delivery">Доставка</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>ПОМОЩЬ</h4>
+                <ul>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#">Возврат</a></li>
+                    <li><a href="#">Оплата</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2025 Цветочный бутик & Свечи | Магия фиолетовых нот
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Корзина: хранилище товаров { name, price }
+    let cart = [];
+
+    // Элементы DOM
+    const cartItemsListDiv = document.getElementById('cartItemsList');
+    const cartTotalBlock = document.getElementById('cartTotalBlock');
+    const cartCountBadge = document.getElementById('cartCountBadge');
+
+    // Функция отрисовки корзины
+    function renderCart() {
+        if(!cartItemsListDiv) return;
+        if(cart.length === 0) {
+            cartItemsListDiv.innerHTML = `<div class="cart-item" style="justify-content:center; color:#9181A6;">Ваша корзина пуста, но полна ароматов 🌸</div>`;
+            cartTotalBlock.style.display = 'none';
+            cartCountBadge.innerText = '0';
+            return;
+        }
+        let html = '';
+        let total = 0;
+        cart.forEach((item, idx) => {
+            total += item.price;
+            html += `
+                <div class="cart-item">
+                    <span class="cart-item-name">${escapeHtml(item.name)}</span>
+                    <span class="cart-price">${item.price} ₽</span>
+                    <button style="background:none; border:none; color:#B284BE; cursor:pointer;" class="remove-item" data-index="${idx}"><i class="fas fa-trash-alt"></i></button>
+                </div>
+            `;
+        });
+        cartItemsListDiv.innerHTML = html;
+        cartTotalBlock.style.display = 'block';
+        cartTotalBlock.innerHTML = `Итого: ${total} ₽ <button id="clearCartBtn" style="margin-left:20px; background:#E9D9F2; border:none; padding:6px 14px; border-radius:30px; cursor:pointer;">Очистить корзину</button>`;
+        cartCountBadge.innerText = cart.length;
+        
+        // обработчики удаления
+        document.querySelectorAll('.remove-item').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const idx = btn.getAttribute('data-index');
+                if(idx !== null) cart.splice(parseInt(idx), 1);
+                renderCart();
+            });
+        });
+        const clearBtn = document.getElementById('clearCartBtn');
+        if(clearBtn) clearBtn.addEventListener('click', () => { cart = []; renderCart(); });
+    }
+
+    // Добавить в корзину
+    function addToCart(name, price) {
+        cart.push({ name: name, price: price });
+        renderCart();
+        // маленькая анимация уведомления
+        const msg = document.createElement('div');
+        msg.innerText = `✓ ${name} добавлен(а) в корзину`;
+        msg.style.position = 'fixed';
+        msg.style.bottom = '20px';
+        msg.style.right = '20px';
+        msg.style.backgroundColor = '#5E2B6E';
+        msg.style.color = 'white';
+        msg.style.padding = '10px 18px';
+        msg.style.borderRadius = '40px';
+        msg.style.fontSize = '0.85rem';
+        msg.style.zIndex = '999';
+        msg.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)';
+        document.body.appendChild(msg);
+        setTimeout(() => msg.remove(), 1800);
+    }
+
+    // вспомогательная функция escape
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if(m === '&') return '&amp;';
+            if(m === '<') return '&lt;';
+            if(m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // навешиваем обработчики на все кнопки add-to-cart (динамически + статические)
+    function bindAddToCartButtons() {
+        const btns = document.querySelectorAll('.add-to-cart');
+        btns.forEach(btn => {
+            btn.removeEventListener('click', addHandler);
+            btn.addEventListener('click', addHandler);
+        });
+    }
+
+    function addHandler(e) {
+        const card = e.currentTarget.closest('.product-card');
+        if(card) {
+            const name = card.getAttribute('data-name') || card.querySelector('.product-title')?.innerText || 'Товар';
+            let price = parseInt(card.getAttribute('data-price'));
+            if(isNaN(price)) {
+                const priceEl = card.querySelector('.price');
+                if(priceEl) price = parseInt(priceEl.innerText.replace(/[^0-9]/g, ''));
+            }
+            if(!isNaN(price)) addToCart(name, price);
+            else addToCart(name, 0);
+        }
+    }
+
+    // подписка на новости
+    const subBtn = document.getElementById('subBtn');
+    const subEmail = document.getElementById('subEmail');
+    const subMessage = document.getElementById('subMessage');
+    if(subBtn) {
+        subBtn.addEventListener('click', () => {
+            const email = subEmail.value.trim();
+            if(email && email.includes('@')) {
+                subMessage.innerText = 'Спасибо! Вы будете в курсе акций 💜';
+                subMessage.style.color = '#5E2B6E';
+                subEmail.value = '';
+                setTimeout(() => subMessage.innerText = '', 3000);
+            } else {
+                subMessage.innerText = 'Пожалуйста, введите корректный email';
+                subMessage.style.color = '#b0006e';
+                setTimeout(() => subMessage.innerText = '', 2500);
+            }
+        });
+    }
+    
+    // иконка корзины (скролл к секции)
+    const openCartBtn = document.getElementById('openCartBtn');
+    if(openCartBtn) {
+        openCartBtn.addEventListener('click', () => {
+            document.getElementById('cart-section').scrollIntoView({ behavior: 'smooth' });
+        });
+    }
+
+    // инициализация
+    bindAddToCartButtons();
+    renderCart();
+    // для динамически подгружаемых - не требуется, всё статично, но если вдруг в будущем добавить элементы - повторная привязка не помешает
+    // Также для карточек из каталога и хитов уже все красиво
+</script>
+</body>
+</html>
